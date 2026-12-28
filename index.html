@@ -21,7 +21,20 @@
   <!-- NAVIGATION -->
   <header class="header">
     <nav class="navbar">
-      <a href="#accueil" class="logo">JA<span>.</span></a>
+      <div class="logo-wrapper">
+        <button type="button" class="ja-btn" id="jaBtn" aria-expanded="false" aria-controls="jaPopover">
+          JA<span>.</span>
+        </button>
+
+        <div class="ja-popover" id="jaPopover" role="dialog" aria-label="Message de présentation" hidden>
+          <p class="ja-popover-text">
+            votre developeur au coeur de vos projets et votre vision devient une realite
+          </p>
+          <button type="button" class="ja-popover-close" id="jaPopoverClose" aria-label="Fermer le message">
+            &times;
+          </button>
+        </div>
+      </div>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#accueil">Accueil</a></li>
@@ -42,7 +55,7 @@
     <section id="accueil" class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="badge"><i class="fa-solid fa-circle-dot"></i> Disponible pour stage, emploi &amp; freelance</span>
+          <span class="badge"><i class="fa-solid fa-circle-dot"></i> Disponible pour emploi &amp; stage,freelance</span>
           <p class="welcome">BIENVENUE SUR MON PORTFOLIO</p>
           <h1>
             Bonjour, je suis
@@ -119,20 +132,35 @@
             <div class="detail-card">
               <div class="detail-icon"><i class="fa-solid fa-graduation-cap"></i></div>
               <h4>Formation</h4>
-              <p>Licence en Génie logiciel</p>
+              <p>Travaux informatique</p>
               <p>Secrétariat Bureautique</p>
             </div>
 
             <div class="detail-card">
               <div class="detail-icon"><i class="fa-solid fa-laptop-code"></i></div>
               <h4>Domaine</h4>
-              <p>Informatique et développement logiciel</p>
+              <p class="detail-preview">Ingénieure en travaux informatique, développement web, mobile, API...</p>
+              <div class="detail-full-text" hidden>
+                Ingénieure en travaux informatique, je possède des compétences dans les domaines suivants :
+Développement d'applications web.
+Développement d'applications mobiles.
+Développement Backend et conception d'API.
+Conception et gestion de bases de données.
+Analyse, conception et modélisation de systèmes informatiques.
+Développement de solutions numériques adaptées aux besoins des utilisateurs.
+Maintenance, amélioration et optimisation d'applications informatiques.
+              </div>
+              <button type="button" class="toggle-text-btn" data-title="Domaine">Voir plus</button>
             </div>
 
             <div class="detail-card">
               <div class="detail-icon"><i class="fa-solid fa-bullseye"></i></div>
               <h4>Objectif</h4>
-              <p>Stage professionnel, emploi et missions freelance</p>
+              <p class="detail-preview">Ingénieure en travaux informatique, motivée par la conception...</p>
+              <div class="detail-full-text" hidden>
+                Ingénieure en travaux informatique, motivée par la conception, le développement et la mise en œuvre de solutions numériques innovantes, je souhaite mettre mes compétences techniques et ma capacité d'adaptation au service de projets à forte valeur ajoutée. Mon ambition est de contribuer à la transformation numérique des organisations à travers le développement d'applications web et mobiles, la conception de systèmes informatiques performants et la résolution de problématiques concrètes par la technologie.
+              </div>
+              <button type="button" class="toggle-text-btn" data-title="Objectif">Voir plus</button>
             </div>
 
             <div class="detail-card">
@@ -193,6 +221,8 @@
             <h3>Bases de données</h3>
             <ul>
               <li>MySQL</li>
+              <li>PostgreSQL</li>
+              <li>SQL Server</li>
             </ul>
           </div>
 
@@ -203,6 +233,7 @@
               <li>ESP32</li>
               <li>Capteurs connectés</li>
               <li>Communication API</li>
+              <li>Arduino</li>
             </ul>
           </div>
 
@@ -212,6 +243,7 @@
             <ul>
               <li>UML</li>
               <li>MERISE</li>
+              <li>Méthode Scrum</li>
             </ul>
           </div>
         </div>
@@ -265,7 +297,7 @@
               <div class="project-tags">
                 <span>React Native</span>
                 <span>JavaScript</span>
-                <span>Base de données</span>
+                <span>MySQL</span>
               </div>
               <a href="https://github.com/Ekamba237" target="_blank" rel="noopener noreferrer" class="project-link">
                 Voir sur GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -325,10 +357,28 @@
                 <strong>Mpongo Ekamba Joyceline Arcelle</strong>
               </div>
             </a>
+
+            <a href="mailto:Joycedejesusekamba@gmail.com" class="contact-btn email">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <small>Email</small>
+                <strong>Joycedejesusekamba@gmail.com</strong>
+              </div>
+            </a>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Fenêtre de lecture À propos -->
+    <div class="about-modal" id="aboutModal" aria-hidden="true">
+      <div class="about-modal-backdrop" id="aboutModalBackdrop"></div>
+      <div class="about-modal-box" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+        <button type="button" class="about-modal-close" id="aboutModalClose" aria-label="Fermer">&times;</button>
+        <h3 id="aboutModalTitle"></h3>
+        <p id="aboutModalContent"></p>
+      </div>
+    </div>
   </main>
 
   <!-- FOOTER -->
